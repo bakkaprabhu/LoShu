@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lo Shu Insight — Ancient Numerology Decoded</title>
+  <meta name="description" content="Discover your personality and relationships through the ancient Lo Shu Grid numerology system." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER / NAV ===== -->
+  <header class="site-header" id="top">
+    <nav class="nav container">
+      <div class="nav-brand">
+        <span class="brand-icon">☯</span>
+        <span class="brand-name">Lo Shu <em>Insight</em></span>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#self-analysis" class="nav-link">Self Analysis</a></li>
+        <li><a href="#compatibility" class="nav-link">Compatibility</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section class="section hero-section" id="home">
+      <div class="hero-bg">
+        <canvas id="starsCanvas"></canvas>
+        <div class="hero-grid-bg">
+          <div class="bg-grid-cell">4</div><div class="bg-grid-cell">9</div><div class="bg-grid-cell">2</div>
+          <div class="bg-grid-cell">3</div><div class="bg-grid-cell">5</div><div class="bg-grid-cell">7</div>
+          <div class="bg-grid-cell">8</div><div class="bg-grid-cell">1</div><div class="bg-grid-cell">6</div>
+        </div>
+      </div>
+      <div class="hero-content container">
+        <div class="hero-badge">✦ Ancient Numerology System ✦</div>
+        <h1 class="hero-title">
+          Discover Yourself<br />
+          <span class="gradient-text">Through Ancient Numbers</span>
+        </h1>
+        <p class="hero-subtitle">
+          The Lo Shu Grid — a 4,000-year-old Chinese numerological system — reveals the hidden patterns of your personality, relationships, and destiny.
+        </p>
+        <div class="hero-cta">
+          <a href="#self-analysis" class="btn btn-primary">
+            <span>✦</span> Check My Chart
+          </a>
+          <a href="#compatibility" class="btn btn-outline">
+            <span>♡</span> Check Compatibility
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>4,000+</strong><span>Years Old</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>9</strong><span>Life Numbers</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>∞</strong><span>Insights</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== WHAT IS LO SHU ===== -->
+    <section class="section explainer-section" id="what-is">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Origins</span>
+          <h2 class="section-title">What is the <span class="gradient-text">Lo Shu Grid?</span></h2>
+          <p class="section-subtitle">A sacred 3×3 magic square from ancient China, where every row, column, and diagonal sums to 15.</p>
+        </div>
+        <div class="explainer-grid">
+          <div class="explainer-card" data-aos>
+            <div class="explainer-icon">🐢</div>
+            <h3>The Myth</h3>
+            <p>Legend says Emperor Yu discovered this grid on the back of a turtle emerging from the Lo River around 2800 BCE. The pattern was considered a divine gift from heaven.</p>
+          </div>
+          <div class="explainer-card" data-aos>
+            <div class="explainer-icon">🔢</div>
+            <h3>The Magic Square</h3>
+            <p>Numbers 1–9 are arranged so every row, column, and diagonal sums to 15. Your date of birth maps directly onto this grid, revealing your unique numerical blueprint.</p>
+          </div>
+          <div class="explainer-card" data-aos>
+            <div class="explainer-icon">🧭</div>
+            <h3>The Three Planes</h3>
+            <p>The grid is divided into Mental (4-9-2), Emotional (3-5-7), and Physical (8-1-6) planes — each revealing a different dimension of your character.</p>
+          </div>
+        </div>
+        <!-- Static Lo Shu visual -->
+        <div class="static-grid-showcase">
+          <div class="static-grid">
+            <div class="sg-cell">4<span>SW</span></div>
+            <div class="sg-cell">9<span>S</span></div>
+            <div class="sg-cell">2<span>SE</span></div>
+            <div class="sg-cell">3<span>E</span></div>
+            <div class="sg-cell highlight-center">5<span>Center</span></div>
+            <div class="sg-cell">7<span>W</span></div>
+            <div class="sg-cell">8<span>NE</span></div>
+            <div class="sg-cell">1<span>N</span></div>
+            <div class="sg-cell">6<span>NW</span></div>
+          </div>
+          <div class="static-grid-legend">
+            <div class="legend-row"><span class="legend-color mental"></span>Mental Plane (4-9-2)</div>
+            <div class="legend-row"><span class="legend-color emotional"></span>Emotional Plane (3-5-7)</div>
+            <div class="legend-row"><span class="legend-color physical"></span>Physical Plane (8-1-6)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SELF ANALYSIS SECTION ===== -->
+    <section class="section analysis-section" id="self-analysis">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Self Discovery</span>
+          <h2 class="section-title">Your <span class="gradient-text">Numerology Chart</span></h2>
+          <p class="section-subtitle">Enter your date of birth to generate your personal Lo Shu Grid and reveal your personality blueprint.</p>
+        </div>
+
+        <div class="analysis-layout">
+          <!-- Input Card -->
+          <div class="input-card card">
+            <h3 class="card-title">✦ Enter Your Details</h3>
+            <div class="form-group">
+              <label for="dobInput" class="form-label">Date of Birth</label>
+              <input type="date" id="dobInput" class="form-input" max="" />
+              <p class="form-hint">Your birth numbers create a unique grid pattern</p>
+            </div>
+            <div class="form-group">
+              <label for="nameInput" class="form-label">Your Name <span class="optional">(optional)</span></label>
+              <input type="text" id="nameInput" class="form-input" placeholder="e.g. Priya Sharma" />
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary full-width" id="generateBtn">
+                ✦ Generate My Chart
+              </button>
+              <button class="btn btn-ghost full-width" id="clearBtn">Reset</button>
+            </div>
+            <!-- Saved reports -->
+            <div class="saved-reports" id="savedReports">
+              <h4>📁 Saved Reports</h4>
+              <div id="savedList"></div>
+            </div>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="results-panel" id="resultsPanel">
+            <div class="results-placeholder" id="resultsPlaceholder">
+              <div class="placeholder-icon">☯</div>
+              <p>Enter your date of birth and click <strong>Generate My Chart</strong> to begin.</p>
+            </div>
+
+            <div class="results-content hidden" id="resultsContent">
+
+              <!-- Grid Card -->
+              <div class="card grid-card">
+                <div class="card-header">
+                  <h3 class="card-title" id="chartPersonName">Your Lo Shu Grid</h3>
+                  <div class="grid-legend-inline">
+                    <span class="dot strong"></span>Strong
+                    <span class="dot missing"></span>Missing
+                  </div>
+                </div>
+                <div class="loshu-grid" id="loshuGrid">
+                  <!-- 9 cells injected by JS -->
+                </div>
+                <div class="dob-display" id="dobDisplay"></div>
+              </div>
+
+              <!-- Planes Card -->
+              <div class="card planes-card">
+                <h3 class="card-title">Numerological Planes</h3>
+                <div class="planes-grid">
+                  <div class="plane-item mental">
+                    <div class="plane-label">Mental Plane</div>
+                    <div class="plane-numbers" id="planeMental">4 · 9 · 2</div>
+                    <div class="plane-bar"><div class="plane-fill" id="mentalFill"></div></div>
+                    <div class="plane-desc" id="mentalDesc"></div>
+                  </div>
+                  <div class="plane-item emotional">
+                    <div class="plane-label">Emotional Plane</div>
+                    <div class="plane-numbers" id="planeEmotional">3 · 5 · 7</div>
+                    <div class="plane-bar"><div class="plane-fill" id="emotionalFill"></div></div>
+                    <div class="plane-desc" id="emotionalDesc"></div>
+                  </div>
+                  <div class="plane-item physical">
+                    <div class="plane-label">Physical Plane</div>
+                    <div class="plane-numbers" id="planePhysical">8 · 1 · 6</div>
+                    <div class="plane-bar"><div class="plane-fill" id="physicalFill"></div></div>
+                    <div class="plane-desc" id="physicalDesc"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Chart Radar -->
+              <div class="card chart-card">
+                <h3 class="card-title">Number Strength Profile</h3>
+                <div class="chart-wrapper">
+                  <canvas id="radarChart"></canvas>
+                </div>
+              </div>
+
+              <!-- Analysis Cards -->
+              <div class="analysis-cards">
+                <div class="card analysis-item strengths-card">
+                  <div class="analysis-icon">💪</div>
+                  <h4>Strengths</h4>
+                  <ul id="strengthsList"></ul>
+                </div>
+                <div class="card analysis-item weaknesses-card">
+                  <div class="analysis-icon">🌱</div>
+                  <h4>Growth Areas</h4>
+                  <ul id="weaknessesList"></ul>
+                </div>
+              </div>
+
+              <!-- Personality Summary -->
+              <div class="card personality-card">
+                <h3 class="card-title">✦ Personality Summary</h3>
+                <div class="personality-text" id="personalityText"></div>
+                <div class="driver-arrow" id="driverNumber"></div>
+              </div>
+
+              <!-- Number Tooltips Guide -->
+              <div class="card tooltip-guide">
+                <h3 class="card-title">Number Meanings</h3>
+                <div class="number-meanings" id="numberMeanings"></div>
+              </div>
+
+              <!-- Download -->
+              <div class="download-row">
+                <button class="btn btn-primary" id="downloadPdfBtn">📄 Download PDF Report</button>
+                <button class="btn btn-outline" id="saveReportBtn">💾 Save Report</button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMPATIBILITY SECTION ===== -->
+    <section class="section compat-section" id="compatibility">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Relationships</span>
+          <h2 class="section-title">Compatibility <span class="gradient-text">Analyzer</span></h2>
+          <p class="section-subtitle">Discover how two birth charts align across emotional, mental, and physical planes.</p>
+        </div>
+
+        <div class="compat-inputs card">
+          <div class="compat-person">
+            <h3 class="card-title">Person 1</h3>
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" id="compat1Name" class="form-input" placeholder="e.g. Arun" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" id="compat1Dob" class="form-input" />
+            </div>
+          </div>
+          <div class="compat-vs">
+            <div class="vs-circle">VS</div>
+          </div>
+          <div class="compat-person">
+            <h3 class="card-title">Person 2</h3>
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" id="compat2Name" class="form-input" placeholder="e.g. Meena" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" id="compat2Dob" class="form-input" />
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-2">
+          <button class="btn btn-primary" id="compatBtn">♡ Analyze Compatibility</button>
+        </div>
+
+        <!-- Compat Results -->
+        <div class="compat-results hidden" id="compatResults">
+
+          <!-- Side-by-side grids -->
+          <div class="compat-grids">
+            <div class="card compat-grid-card">
+              <h4 id="compatName1">Person 1</h4>
+              <div class="loshu-grid small-grid" id="compatGrid1"></div>
+            </div>
+            <div class="compat-score-center">
+              <div class="score-circle" id="scoreCircle">
+                <div class="score-value" id="scoreValue">—</div>
+                <div class="score-label">/ 10</div>
+              </div>
+              <div class="score-title">Compatibility Score</div>
+              <div class="score-bar-wrap">
+                <div class="score-bar" id="scoreBar"></div>
+              </div>
+            </div>
+            <div class="card compat-grid-card">
+              <h4 id="compatName2">Person 2</h4>
+              <div class="loshu-grid small-grid" id="compatGrid2"></div>
+            </div>
+          </div>
+
+          <!-- Common / Missing Numbers -->
+          <div class="compat-numbers-row">
+            <div class="card number-badge-card">
+              <h4>🔗 Common Numbers</h4>
+              <div class="number-badges" id="commonNumbers"></div>
+            </div>
+            <div class="card number-badge-card">
+              <h4>⚡ Complementary Numbers</h4>
+              <div class="number-badges" id="complementNumbers"></div>
+            </div>
+            <div class="card number-badge-card">
+              <h4>⚠️ Both Missing</h4>
+              <div class="number-badges" id="bothMissing"></div>
+            </div>
+          </div>
+
+          <!-- Compat Breakdown -->
+          <div class="compat-breakdown">
+            <div class="card compat-detail emotional-compat">
+              <div class="compat-detail-icon">💛</div>
+              <h4>Emotional Compatibility</h4>
+              <div class="mini-bar-wrap"><div class="mini-bar" id="emotionalCompatBar"></div></div>
+              <p id="emotionalCompatText"></p>
+            </div>
+            <div class="card compat-detail communication-compat">
+              <div class="compat-detail-icon">💬</div>
+              <h4>Communication Match</h4>
+              <div class="mini-bar-wrap"><div class="mini-bar" id="commCompatBar"></div></div>
+              <p id="commCompatText"></p>
+            </div>
+            <div class="card compat-detail strengths-compat">
+              <div class="compat-detail-icon">🌟</div>
+              <h4>Relationship Strengths</h4>
+              <p id="strengthsCompatText"></p>
+            </div>
+            <div class="card compat-detail conflict-compat">
+              <div class="compat-detail-icon">🌪️</div>
+              <h4>Potential Conflicts</h4>
+              <p id="conflictCompatText"></p>
+            </div>
+          </div>
+
+          <!-- Radar Chart Comparison -->
+          <div class="card chart-card">
+            <h3 class="card-title">Plane Comparison</h3>
+            <div class="chart-wrapper">
+              <canvas id="compatRadarChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Verdict -->
+          <div class="card verdict-card" id="verdictCard">
+            <div class="verdict-icon">✦</div>
+            <h3>Final Verdict</h3>
+            <div class="verdict-text" id="verdictText"></div>
+          </div>
+
+          <!-- Download compat report -->
+          <div class="text-center mt-2">
+            <button class="btn btn-primary" id="downloadCompatPdf">📄 Download Compatibility Report</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">About</span>
+          <h2 class="section-title">About <span class="gradient-text">Lo Shu Insight</span></h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>Lo Shu Insight is a free, privacy-first numerology tool built to help people explore themselves through the ancient Chinese Lo Shu Grid system. All calculations happen entirely in your browser — no data is ever sent to any server.</p>
+            <p>The Lo Shu Grid has been used in feng shui, astrology, and numerology for over four millennia. Modern practitioners use it to understand personality archetypes, relationship dynamics, and life path tendencies.</p>
+            <div class="disclaimer">
+              <strong>Disclaimer:</strong> Lo Shu numerology is a traditional system intended for self-reflection and entertainment. It should not replace professional advice in health, finance, or legal matters.
+            </div>
+          </div>
+          <div class="about-features">
+            <div class="feature-item"><span>✓</span> 100% Private — runs in your browser</div>
+            <div class="feature-item"><span>✓</span> Save reports locally</div>
+            <div class="feature-item"><span>✓</span> PDF export</div>
+            <div class="feature-item"><span>✓</span> Dark mode</div>
+            <div class="feature-item"><span>✓</span> Mobile-friendly</div>
+            <div class="feature-item"><span>✓</span> No sign-up required</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-icon">☯</span>
+        <span class="brand-name">Lo Shu <em>Insight</em></span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#self-analysis">Self Analysis</a>
+        <a href="#compatibility">Compatibility</a>
+        <a href="#about">About</a>
+      </div>
+      <p class="footer-credit">Built with ♡ for seekers of self-knowledge · © 2025 Lo Shu Insight</p>
+    </div>
+  </footer>
+
+  <!-- Tooltip popup -->
+  <div class="tooltip-popup" id="tooltipPopup"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
